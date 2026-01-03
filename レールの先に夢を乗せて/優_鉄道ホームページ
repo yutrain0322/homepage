@@ -1,0 +1,638 @@
+    <title>yu_train</title>
+  <style>
+    /* -------------------------------
+       ベース設定
+    ------------------------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Noto Sans JP', 'Poppins', sans-serif;
+    }
+    body {
+      background-color: #f9f9f9;
+      color: #111;
+      overflow-x: hidden;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+    /* -------------------------------
+       ヘッダー
+    ------------------------------- */
+    header {
+      background: #fff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+    }
+    nav ul {
+      display: flex;
+      gap: 2rem;
+    }
+    nav ul li {
+      list-style: none;
+    }
+    nav a {
+      position: relative;
+      padding-bottom: 4px;
+      transition: color 0.3s;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 1.5px;
+      background-color: #111;
+      transition: width 0.3s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* -------------------------------
+       ヒーローセクション
+    ------------------------------- */
+    .hero {
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: #fff;
+      color: #111;
+      padding: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      letter-spacing: 2px;
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin-bottom: 2rem;
+      color: #444;
+      animation: fadeInUp 1.5s ease forwards;
+    }
+
+    .hero a {
+      display: inline-block;
+      padding: 0.8rem 2rem;
+      border: 2px solid #111;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      animation: fadeInUp 2s ease forwards;
+    }
+
+    .hero a:hover {
+      background: #111;
+      color: #fff;
+    }
+
+    /* -------------------------------
+       コンテンツセクション
+    ------------------------------- */
+    .content {
+      max-width: 1100px;
+      margin: 6rem auto;
+      padding: 0 1rem;
+    }
+
+    .content h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .content h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 2px;
+      background: #111;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      padding: 2rem;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .card h3 {
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .card p {
+      color: #555;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* -------------------------------
+       フッター
+    ------------------------------- */
+    footer {
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.9rem;
+      margin-top: 4rem;
+    }
+
+    /* -------------------------------
+       アニメーション
+    ------------------------------- */
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* -------------------------------
+       レスポンシブ
+    ------------------------------- */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero p {
+        font-size: 0.95rem;
+      }
+
+      nav ul {
+        gap: 1rem;
+      }
+    }
+  </style>
+
+
+
+  <header>
+    <div class="nav-container">
+      <div class="logo">レールの先に、夢を乗せて。</div>
+      <nav>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Works</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>レールの先に、夢を乗せて。</h1>
+    <p>優_鉄道のホームページ</p>
+    <a href="#">View More</a>
+  </section>
+
+ <div class="wrap-tab">
+  <input checked="" type="radio" name="tab" class="tab-radio" id="tab-radio1">
+  <input type="radio" name="tab" class="tab-radio" id="tab-radio2">
+  <input type="radio" name="tab" class="tab-radio" id="tab-radio3">
+  <input type="radio" name="tab" class="tab-radio" id="tab-radio4">
+  
+  <ul class="list-tab-label">
+    <li>
+      <label for="tab-radio1" class="tab-label" id="tab-label1">HOME</label>
+    </li>
+    <li>
+      <label for="tab-radio2" class="tab-label" id="tab-label2">自己紹介</label>
+    </li>
+    <li>
+      <label for="tab-radio3" class="tab-label" id="tab-label3">ブログ</label>
+    </li>
+    <li>
+      <label for="tab-radio4" class="tab-label" id="tab-label4">リンク</label>
+    </li>
+  </ul>
+  
+  <div class="wrap-tab-content">
+    <div class="tab-content" id="tab-content1">
+<main>
+<div>
+  <section class="content">
+    <div class="cards">
+      <div class="card">
+        <h3>自己紹介</h3>
+        <p>東京生まれ、京都在住の中学一年生。鉄道と音楽、歴史、ドラえもんが好きです。吹奏楽部で日々音を楽しみながら、休日は駅や路線をめぐっています。</p>
+      </div>
+      <div class="card">
+        <h3>肩書</h3>
+        <p>空シリジャーナル代表</p>
+        <p>空シリ博覧会委員会代表</p>
+        <p>鉄道クイズ大会主催者</p>
+        <p>昆虫新聞社員</p>
+      </div>
+      <div class="card">
+        <h3>フリー素材</h3>
+        <p>優_鉄道は、みなさんがたくさん使えるようなフリー素材を日々作成しています。ぜひご利用ください。</p>
+      </div>
+      <div class="card">
+        <h3>活動場所</h3>
+        <p>空想文章　空想図画</p>
+        <p>問題くらぶ　<s>ふじさんすきー</s></p>
+        <p>Enpedia　Wikipedia</p>
+        <p>その他空シリ、サイトでも活動あり</p>
+      </div>
+    </div>
+<br><br>
+<style>
+details {
+  margin: 10px 0;
+  padding: 10px;
+  background: #f0f0f0;
+  border-radius: 5px;
+}
+summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+</style>
+
+
+
+
+
+</section></div></main></div>
+
+
+
+  <div class="wrap-tab-content">
+    <div class="tab-content" id="tab-content2">
+<details>
+  <summary>浮上場所</summary>
+<p style="color: #00aeeF;">空想鉄道:たまに</p>
+<p style="color: #008000;">空想道路:たまに</p>
+<p style="color: #edb918;">空想地図:たまに</p>
+<p style="color: #a41919;">空想路線図:よく</p>
+<p style="color: #082752;">空想別館:活動予定なし</p>
+<p style="color: #a260bf;">空想図画:よく</p>
+<p style="color: #00552e;">空想文章:本拠地</p>
+<p style="color: #00aeeF;">地図ぬりえ:たまに</p>
+<p style="color: #7d7d7d;">時刻表くらぶ:たまに</p>
+<p style="color: #00a497;">点描くらぶ:たまに</p>
+<p style="color: #00aeeF;">似顔絵くらぶ:たまに</p>
+<p style="color: #0000FF;">問題くらぶ:本拠地</p>
+<p style="color: #fd7e00;">道州制ふぁん:活動予定なし</p>
+<p style="color: #0000FF;">大阪都ふぁん:活動予定なし</p>
+<p style="color: #ff0000;">東京都ふぁん:活動予定なし</p>
+<p style="color: #664032;">律令国ふぁん:活動予定なし</p>
+<p style="color: #00552e;">六大陸ふぁん:たまに</p>
+</details>
+<details>
+  <summary>リンク</summary>
+<p>※リンクに飛びます</p>
+<p style="color: #9fc24d;">
+  <a href="https://enpedia.org/wiki/優_鉄道" style="color: #9fc24d; text-decoration: none;">
+    Enpedia:優 鉄道
+  </a>
+</p>
+<p style="color: #00aeeF;">
+  <a href="https://enpedia.org/wiki/利用者:優_鉄道" style="color: #9fc24d; text-decoration: none;">
+    Enpedia:優 鉄道(利用者ページ)
+  </a>
+</p>
+<p style="color: #00aeeF;">
+  <a href="https://misskey.ranranhome.info/@yu_train0322" style="color: #b8d200; text-decoration: none;">
+    ranranhome.info:優_鉄道
+  </a>
+</p>
+<p style="color: #00aeeF;">
+  <a href="https://chizunetseries.miraheze.org/wiki/優_鉄道" style="color: #FFD700; text-decoration: none;">
+    空想シリーズ・ふぁんシリーズWiki(New):優 鉄道
+  </a>
+</p>
+<p style="color: #00aeeF;">
+  <a href="https://shindanmaker.com/@Yu_train0322" style="color: #00aeeF; text-decoration: none;">
+    診断メーカー:優 鉄道
+  </a>
+</p>
+<p style="color: #00aeeF;">
+  <a href="https://tohyotalk.com/user/yu_train0322" style="color: #C5956B; text-decoration: none;">
+    投票トーク:優 鉄道
+  </a>
+</p>
+<p style="color: #00aeeF;">
+  <a href="https://ja.wikipedia.org/wiki/利用者:優_鉄道" style="color: #000000; text-decoration: none;">
+    Wikipedia:優 鉄道(利用者ページ)
+  </a>
+
+
+</p></details>
+<details>
+  <summary>名前</summary>
+いろんな自分の名前一覧です。本名はないから探さないでください。
+
+・優_鉄道
+
+・ゆーてつ
+
+・パンタグラフ
+
+・畝傍優
+
+・福良優
+
+・田村海斗
+
+・田村快飛
+
+・優
+
+・Expoふぁん_大阪・関西万博おわっちゃったね☆
+
+・しらはま
+</details>
+
+<details>
+  <summary>肩書</summary>
+・2026年空シリ博覧会代表
+<br>・2026年空シリ博覧会輸送システム代表
+<br>・空シリジャーナル代表
+<br>・瑞川電気鉄道社長
+<br>・昆虫新聞社員
+<br>・L-NET社員
+<br>・札幌市内外鉄道社員
+<br>・企画『安価で国作る』主催者
+<br>・企画『鉄道クイズ大会』主催者
+</details>
+<details>
+  <summary>特技</summary>
+・クイズ
+
+・ドッヂボール(逃げる専門)
+
+・HTML＆CSS
+
+・地名作ること
+
+・マイクラでの建築
+
+・あきらくんの声マネ
+
+・ナルトダンス
+
+・江戸走り
+
+・動画編集
+</details>
+</div>
+    
+  <div class="wrap-tab-content">
+    <div class="tab-content" id="tab-content3">
+<h2>2025.12.14 コンビニに行ったら…！</h2>
+今日は年賀状を買いにセブンイレブンへ行った。
+そこで、まさかのみそきんめしが売っていてびっくり。
+ずっと気になっていたから買いたかったけれど、今回は買えず、少し残念だった。
+
+そのあと、久しぶりに図書館へ。
+行ってみると、鉄道の本がとても充実していて、思わずいろいろ手に取ってしまった。
+やっぱり図書館はいいなあと改めて思う。
+
+年賀状は、神戸の友達と鉄オタの友達二人、神奈川のおばあちゃん、京都のおばあちゃんに出す予定だった。
+でも、そのうち一人が「出さなくていいよ」と言ってくれたので、その分、
+ひこにゃん、くまモン、ポスくまにも出すことにした。
+どうやら返事が来るらしく、今からちょっと楽しみだ。
+<h2>2025.12.9 地震があったね</h2>
+今日は地震があったらしい。でも京都にいた私は揺れを感じることなく、いつも通りぴんと張りつめたような平和を保っていた。
+遠いところで大変な人たちを思うと胸がぎゅっとなるけど、こちらは「無事です！何も起きてません！」状態なので、なんだか申し訳ないような、ありがたいような、謎の気持ちになった。
+
+そして午後は図書室へ。
+ひんやりした空気 → 落ち着く
+本棚 → なんかワクワクする
+気付いたら → 鉄道系の本を4冊借りている
+
+……自分は変人…？（）
+いやでもね、線路の写真とか車両のフォルムとか、見れば見るほど「尊い……！」ってなるんですよ。これを趣味と言わずして何と言うんですか！？（上から）
+
+静かな図書室で本を広げたら、さっきまでのざわざわがふわっと消えていった。
+たぶんこれは、鉄道の魔法にかかっているだけだと思う。たぶん。
+
+特別な一日ではないけれど、笑って、安心できて、鉄道に感謝する、そんな一日でした（？）
+<h2>2025.12.1 あけおめー</h2>
+眠れん()
+はい、みなさん 明けましておめでとうございます 今月もよろしくお願いします で、今年あと一ヶ月しかないですよ？ やり残したことありませんか？ 私はあります。それはそう 空シリ博です パビリオン、スタッフ、スポンサーの受付が終了、冬休みにはパビリオンの提出ラッシュ がんばろう
+<h2>2025.11.13 A級戦犯の話</h2>
+今日の四時間目、理科で理科室にいかないとだめでした。クラスのA(本名だすかでもそいつ空シリしってりからなぼこらせる)は授業中ずっと寝てる人で、休み時間寝てました()
+じぶんや越前のカニなどでAを置いていきました()
+
+しかしクラスの田中ってやつが起こしにいきました。そうしてAがきましたとさ。
+
+あ、昨日ブログ出せなかったのめんごめんご
+
+Owari!!!!!!!!!!　あ、ブログは毎日やる予定
+<h2>2025.11.11 今日は何の日</h2>
+今日は11月11日…何の日でしょうか。ﾁｸﾀｸﾁｸﾀｸﾁｸﾀｸﾁｸﾀｸﾁｰﾝ　正解は…
+
+世界平和記念日・第一次世界大戦停戦記念日 恋人たちの日 チーズの日 電池の日 磁気の日 煙突の日 おりがみの日 靴下の日 下駄の日 宝石の日・ジュエリーデー 西陣の日 配線器具の日 鮭の日 ピーナッツの日 きりたんぽの日 もやしの日 税を知る週間 介護の日 公共建築の日 サッカーの日 鏡の日 ポッキー＆プリッツの日 箸の日 長野県きのこの日 ミュージカル「キャッツ」の日 ネイルの日 美しいまつ毛の日 モールアートの日 スーツセレクトの日 ジャックポットの日 いい出会いの日 まつげ美人の日 十一の奈良漬の日 コピーライターの日 チンアナゴの日 たくあんの日 サムライの日 ベースの日 いい獣医の日 プラズマクラスターの日 ライスパワーNo.11の日 串カツ田中の日 生ハムの日 立ち呑みの日 わんわんギフトの日 勇者の日 YEGの日 きみしゃんいりこの日 イオン液体の日 岩下の新生姜の日 シルク・ドゥ・ソレイユ『キュリオス』の日 ととのえの日 ひとり旅の日 豚まんの日 スティックパンの日 うまい棒の日 いただきます、やますの日 キットパスの日 棒ラーメンの日 夢をえがくバルーンアートの日 キリン一番搾りの日 ヤンヤンつけボーの日 おそろいの日 笑ってOne for Allの日 ハイブリッドキャリアの日 東筑軒の立ち食いうどん・そばの日 シマリスの日 ゴボチの日 おさかなのソーセージの日 ヘアドネーションの日 歯科インプラントで健康維持の日 ニシキアナゴの日 ヘコアユの日 WY WY！（ワイワイ！）記念日 Wi-Fiルーター見直しの日 ヤガイペンシルの日 TABASCOソースの日 ロールちゃんの日 めんの日 ダブルソフトの日 おかあちゃん同盟の日 亜浪忌 年金週間 秋季全国火災予防運動 ダブルソフトでワンダブル月間です。
+
+は？多すぎやろ　コピペしｔ((((あと友達の誕生日です祝ってあげてくださ(((
+
+で、その友達の誕生日プレゼント迷って、3つに絞りました。
+
+①地図帳適当に指さして出た国
+
+②ホームページ
+
+③ポッキー(1本)
+
+その結果ホームページになりました！おめでとう()
+
+Owari!!!!!!!!!!　あ、ブログは毎日やる予定
+<h2>2025.11.3 優_鉄道のフリー素材について</h2>
+私のフリー素材のルールを決めましたので使う方はぜひご覧ください。
+
+①使用するときはコメントで言ってください。コメントしない場合の使用は禁じます。これは空想文章・空想図画・空想鉄道などすべての空想シリーズサイトに適用されます。
+
+②二次配布は可能です。ただし配色を変えたりしただけの二次配布は禁じます。二次配布する際はコメントでURLを貼ってください。
+
+③フリー素材と書かれていないサイトで、コードが知りたい、フリー素材化してほしいなどの要望があった場合はできるだけこたえます。たまにフリー素材じゃなくてもコピー可能にしている場合があります。その場合は中のコードを見てOKですが、コピーしないでください。
+
+④コピーした場合、【フリー素材】、#フリー素材は外してください。それをフリー素材と勘違いする人が現れる可能性があります。
+    <h2>2025.8.30 2025年上半期はやったもの教えて</h2>
+もう8月ですね。上半期っていろんなニュースあったりYoutubeなどでもいろんなものが流行りましたよね。
+
+それで、空シリジャーナルに記事にしたいので何が流行ったか教えて欲しいです。流行ったもの、ニュース何でもいいので教えて下さい。
+<h2>2025.8.30 ブログ始めました</h2>
+最近空想文章で新聞社が増えたり辞典が増えたりブログが増えたり,,,
+
+自分もブログ始めてみました。ここでは色々呟いたり自分の裏側が知れるかも。みてね
+    </div>
+    
+  <div class="wrap-tab-content">
+    <div class="tab-content" id="tab-content4">
+  <section class="content">
+    <h2>リンク</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>空シリジャーナル</h3>
+        <p>空シリジャーナルは、ネット上で公開されるオンラインジャーナルです。高校生や中学生、小学生、大人まで幅広い世代が楽しめるよう、様々なニュースをわかりやすく紹介しています。誰でも気軽に読める親しみやすい記事が魅力です。</p>
+      </div>
+      <div class="card">
+        <h3>2026年空シリ博覧会</h3>
+        <p>2026年空シリ博覧会は、オンラインで楽しめる未来型万博です。テーマは「技術の交差点、未来の出発点」、サブテーマは「空想都市の実験場」。未来技術や空想都市の展示を通じて、子どもから大人まで誰もが楽しめます。注目は会場内を走る「空洲スカイレール」で、未来都市を体験できるワクワク感あふれる博覧会です。</p>
+      </div>
+      <div class="card">
+        <h3>鉄道クイズ大会</h3>
+        <p>鉄道クイズ大会は、オンラインで開催される鉄道ファン向けのクイズイベントです。企業情報や車両、発車メロディ、駅など、鉄道に関する幅広いジャンルの問題に挑戦できます。シンプルな形式で、誰でも気軽に参加しながら知識を楽しめる大会です。</p>
+      </div>
+      <div class="card">
+        <h3>昆虫新聞</h3>
+        <p>昆虫新聞は、毎日更新される新聞です。昆虫の情報や観察記録、地域イベントやコラムなどを幅広く取り上げ、子どもから大人、外国人まで誰でも楽しめます。やわらかく親しみやすい文章で、自然や命の大切さを感じながら読めるのが魅力です。</p>
+      </div>
+      <div class="card">
+        <h3>週刊イコラブ誌</h3>
+        <p>週刊イコラブ誌は、イコラブに関する話題を楽しく、わかりやすく届ける週刊オンラインメディアです。メンバーの最新ニュースから特集コラムまで、幅広い内容を扱い、初心者でも気軽に読める親しみやすさが魅力です。ファンはもちろん、イコラブにちょっと興味を持った人でも楽しめるよう工夫されており、読みながら自然とイコラブの世界を知ることができます。これから成長が期待される、新しい情報メディアです。</p>
+      </div>
+      <div class="card">
+        <h3>未来新聞</h3>
+        <p>未来新聞は、未来のテクノロジー、社会、環境に関する最先端の情報を発信するメディア企業です。滋賀県大津市に本社を構え、国内外の“これから”にまつわるニュースや分析を、わかりやすく読者へ届けています。2025年の設立以来、未来をリードする情報メディアとして、信頼性と専門性を重視した記事づくりを続けています。</p>
+      </div>
+      <div class="card">
+        <h3>Enpedia</h3>
+        <p>Enpedia（エンペディア）は、だれでも自由に編集できる“参加型オンライン百科事典”です。日常の疑問からマニアックな話題まで、あらゆるテーマを扱うことができ、気軽に読めて気軽に書けるのが最大の魅力です。「Wikipedia では載せづらい話題をまとめたい」「自分だけの知識を発信したい」そんな人にぴったりの、オープンで楽しい百科事典プロジェクト。あなたもぜひ参加して、世界にひとつしかない“あなたの知識”を Enpedia に残してみませんか？</p>
+      </div>
+      <div class="card">
+        <h3>安価で国作る</h3>
+        <p>安価で国つくるは、みんなで架空の国を創っていく参加型の創作企画です。申請は必要なく、初めての人でも気軽に参加できます。法律や文化、歴史、軍事、都市伝説など、さまざまな要素を自由に考えながら国を形作っていく楽しさが魅力です。創作が好きな方は、ぜひ一度参加してみてください。</p>
+      </div>
+      <div class="card">
+        <h3>空文自動車日報</h3>
+        <p>空文初の自動車特化型新聞として、2025年9月14日に創刊しました。これまで「週刊雑誌Tsumugi」で培ってきた編集ノウハウを生かし、装い新たにメディア界へ参入した専門メディアです。日々更新される車に関する最新情報を、鮮度の高いうちにわかりやすく読者へ届けることを使命としています。空シリユーザーにクルマをより身近に感じてもらい、読めばクルマが好きになる──その思いをモットーに、これからも価値ある情報発信を続けてまいります。</p>
+      </div>
+    </div>
+    </section></div>
+  </div>
+</div>
+
+<style>
+ul{
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+}
+p{
+  margin: 0;
+}
+.wrap-tab{
+  overflow: hidden;
+}
+.tab-radio{
+  display: none;
+}
+.list-tab-label{
+  display: flex;
+  margin: 0 -2px;
+  border-bottom: 3px solid #5bbee5;
+}
+.list-tab-label > li{
+  margin: 0 2px;
+  width: 100%;
+  text-align: center;
+}
+.tab-label{
+  display: block;
+  padding: 0.5em 1em;
+  color: #fff;
+  background: #ccc;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+#tab-radio1:checked ~ .list-tab-label #tab-label1,
+#tab-radio2:checked ~ .list-tab-label #tab-label2,
+#tab-radio3:checked ~ .list-tab-label #tab-label3,
+#tab-radio4:checked ~ .list-tab-label #tab-label4{
+  background: #5bbee5;
+  
+}
+
+.tab-content{
+  display: none;
+  padding: 1em;
+  border-bottom: 1px solid #5bbee5;
+  border-left: 1px solid #5bbee5;
+  border-right: 1px solid #5bbee5;
+}
+#tab-radio1:checked ~ .wrap-tab-content #tab-content1,
+#tab-radio2:checked ~ .wrap-tab-content #tab-content2,
+#tab-radio3:checked ~ .wrap-tab-content #tab-content3,
+#tab-radio4:checked ~ .wrap-tab-content #tab-content4{
+  display: block;
+}
+</style></div></div></div>
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  <footer>
+    <p>© 2025 yu_train</p>
+  </footer>
+
+
+
